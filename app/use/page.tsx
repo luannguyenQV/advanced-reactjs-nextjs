@@ -1,12 +1,29 @@
 import Link from 'next/link'
 import Item from './item'
-
-const fetchData = async () => {
-  return await fetch('https://jsonplaceholder.typicode.com/todos/1').then(r => r.json())
-}
+import CodeBlock from '../components/code-block'
 
 export default async function Use() {
+  const fetchData = async () => {
+    return await fetch('https://jsonplaceholder.typicode.com/todos/1').then(r => r.json())
+  }
+
   const fetchDataPromise = fetchData()
+
+  const code = `
+    const fetchData = async () => {
+      return await fetch('https://jsonplaceholder.typicode.com/todos/1').then(r => r.json())
+    }
+
+    export default function Use() {
+      const fetchDataPromise = fetchData()
+
+      return (
+        <div>
+          <Item fetchData={fetchDataPromise} />
+        </div>
+      )
+    }
+  `
 
   return (
     <div>
@@ -19,7 +36,7 @@ export default async function Use() {
 
         <div className='py-10'>
           <p>This is a demo of fetching data with <code><b>use</b></code></p>
-          <p>Step 1. Start the fetch in a server component, but <b>don't await it</b> — keep the promise unresolved</p>
+          <p>Step 1. Start the fetch in a server component, but <b>don't await it</b> keep the promise unresolved</p>
           <p>Step 2. Pass that pending promise down to the child as a prop</p>
           <p>Step 3. Child calls <code><b>use</b></code> to read it, and suspends until it resolves</p>
         </div>
@@ -39,6 +56,10 @@ export default async function Use() {
           <Item fetchData={fetchDataPromise} />
           <code>{'</Item>'}</code>
         </div>
+
+        <CodeBlock code={code} />
+
+        <Link href="/use-with-suspense">use with Suspense</Link>
       </div>
     </div>
   )

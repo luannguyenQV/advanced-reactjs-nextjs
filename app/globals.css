@@ -24,3 +24,24 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Shiki code blocks. Colors come from the theme as inline styles on .shiki,
+   so only layout and typography belong here. */
+.shiki {
+  padding: 1rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  tab-size: 2;
+}
+
+/* Let long lines scroll instead of wrapping, while the background still
+   spans the full width of the block. */
+.shiki code {
+  display: block;
+  width: fit-content;
+  min-width: 100%;
+}

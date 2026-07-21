@@ -12,8 +12,15 @@ const pages = [
   {
     link: '/server-component-suspense',
     title: "Server Component Suspense"
+  },
+  {
+    link: '/use',
+    title: "Use"
+  },
+  {
+    link: '/use-with-suspense',
+    title: "Use with Suspense (best practice)"
   }
-
 ]
 
 export default function Home() {

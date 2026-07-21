@@ -29,9 +29,11 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col justify-center items-center">
-        <div className="max-w-2xl bg-gray-100 min-h-screen w-full p-10">
+        <div className="max-w-2xl bg-gray-100 min-h-screen w-full">
           <Nav />
-          {children} 
+          <div className="py-4 px-4">
+            {children}
+          </div>
         </div>
       </body>
     </html>
