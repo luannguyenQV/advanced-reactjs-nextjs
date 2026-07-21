@@ -1,7 +1,7 @@
-export default function Fallback() {
+export default function Fallback({ title = 'loading...' }) {
   return (
-    <div style={{ border: "2px solid red" }}>
-      loading...
+    <div className="border-8 border-dash border-red-500 p-4 h-full">
+      {title}
     </div>
   )
 }

@@ -1,5 +1,4 @@
 import { setTimeout as sleep } from 'node:timers/promises'
-import Nav from '../components/nav'
 
 // FE need to wait 3s to render full page
 export default async function ServerComponent() {
@@ -8,7 +7,6 @@ export default async function ServerComponent() {
 
   return (
     <div>
-      <Nav />
       <h1 className='text-lg font-bold'>Server Component</h1>
 
       <div>

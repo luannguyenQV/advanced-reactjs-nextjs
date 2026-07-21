@@ -1,8 +1,40 @@
+import Link from "next/link";
+
+const pages = [
+  {
+    link: '/server-component',
+    title: "Server Component"
+  },
+  {
+    link: '/server-component-loading',
+    title: "Server Component NextJs Loading"
+  },
+  {
+    link: '/server-component-suspense',
+    title: "Server Component Suspense"
+  }
+
+]
+
 export default function Home() {
   // default: all component will be pre-rendered in server
   console.log("server:rendering")
 
   return (
-    <div>HOME</div>
+    <div className="mt-4">
+      <h1 className='text-lg font-bold'>ReactJS & NextJS principle</h1>
+
+      <div className="py-10">
+        <ul>
+          {pages.map(page => {
+            return (
+              <li key={page.link}>
+                <Link href={page.link} className="underline">{page.title}</Link>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+    </div>
   );
 }
