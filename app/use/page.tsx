@@ -2,28 +2,29 @@ import Link from 'next/link'
 import Item from './item'
 import CodeBlock from '../components/code-block'
 
-export default async function Use() {
+const code = `
+  const fetchData = async () => {
+    return await fetch('https://jsonplaceholder.typicode.com/todos/1').then(r => r.json())
+  }
+
+  export default function Use() {
+    const fetchDataPromise = fetchData()
+
+    return (
+      <div>
+        <Item fetchData={fetchDataPromise} />
+      </div>
+    )
+  }
+`
+
+export default function Use() {
   const fetchData = async () => {
     return await fetch('https://jsonplaceholder.typicode.com/todos/1').then(r => r.json())
   }
 
   const fetchDataPromise = fetchData()
 
-  const code = `
-    const fetchData = async () => {
-      return await fetch('https://jsonplaceholder.typicode.com/todos/1').then(r => r.json())
-    }
-
-    export default function Use() {
-      const fetchDataPromise = fetchData()
-
-      return (
-        <div>
-          <Item fetchData={fetchDataPromise} />
-        </div>
-      )
-    }
-  `
 
   return (
     <div>

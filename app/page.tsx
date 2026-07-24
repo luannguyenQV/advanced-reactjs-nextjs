@@ -2,6 +2,10 @@ import Link from "next/link";
 
 const pages = [
   {
+    link: '/client-component',
+    title: 'Client Component'
+  },
+  {
     link: '/server-component',
     title: "Server Component"
   },
@@ -20,6 +24,9 @@ const pages = [
   {
     link: '/use-with-suspense',
     title: "Use with Suspense (best practice)"
+  }, {
+    link: '/use-with-suspense-v2',
+    title: "Use with Suspense v2"
   }
 ]
 
